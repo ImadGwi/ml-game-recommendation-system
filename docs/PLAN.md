@@ -1,5 +1,11 @@
 # Steam Game Recommender: Full Plan
 
+> **Superseded by v2.** This was the v1 (notebook) plan: hand-written ALS +
+> FP-Growth pair rules, min-max blend. The shipped model is the package in
+> `src/steam_recommender/` — see [`MODEL.md`](MODEL.md) for the design and
+> [`DATA.md`](DATA.md) for the fused 2025 catalog. Kept for history; the
+> preprocessing outputs described here are still the input stage.
+
 **Goal:** given a list of games a user played, return a ranked list of games to play next.
 **Type:** unsupervised (association rules + matrix factorization), no clustering, no labels.
 **Final score:** `Score(u,i) = α · ALS_norm(u,i) + (1 − α) · Assoc_norm(u,i)`, then a small quality boost.

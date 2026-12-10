@@ -1,5 +1,8 @@
 # Dataset Schema Review
 
+> Schema of the original McAuley files (still the CF core). For the modern
+> 2025 catalog fused in v2 and the merge keys, see [`DATA.md`](DATA.md).
+
 Three datasets, joined together, form the training data for the game recommender.
 
 ## Source of the data
@@ -12,9 +15,6 @@ These files match the **Steam video game dataset** collected by Julian McAuley's
 | `gamereview` | `australian_user_reviews.json` | Reviews written by each user |
 | `players` | `australian_users_items.json` | Library of each user + playtime per game |
 
-> **Note:** The originals are large (hundreds of MB to ~1 GB+). The ~2 MB you downloaded is a **sample**, so the numbers (users, games, overlap) will be much smaller. Check how many `item_id`s actually overlap between the three files before training.
->
-> The original files are not strict JSON (they use Python-style single quotes, one record per line). Load them with `ast.literal_eval` line by line, or use a pre-converted copy.
 
 ---
 

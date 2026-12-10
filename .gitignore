@@ -1,2 +1,15 @@
-*.json
-/data
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+
+# Raw / preprocessed datasets are large and redistributed upstream
+# (see docs/DATA.md). Never commit them.
+/data/
+preTrainedData/*.json
+preTrainedData/model/*.json
+preTrainedData/model/*.npy
+
+# Trained artifacts (regenerate with scripts/experiment.py or scripts/train.py)
+/artifacts/
+results/*.txt

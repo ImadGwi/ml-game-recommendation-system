@@ -1,0 +1,694 @@
+{
+  "protocol": "val split from train (seed 42); test touched once at the end",
+  "modern_apps": 239664,
+  "modern_new_games": 92082,
+  "val_catalog_size": 5855,
+  "val_users_total": 67217,
+  "validation_singles": {
+    "ease": {
+      "HR@10": 0.3332,
+      "NDCG@10": 0.2068,
+      "HR@20": 0.4412,
+      "NDCG@20": 0.2341,
+      "coverage@10": 0.0815,
+      "n_users": 4000
+    },
+    "knn": {
+      "HR@10": 0.2807,
+      "NDCG@10": 0.1725,
+      "HR@20": 0.3718,
+      "NDCG@20": 0.1955,
+      "coverage@10": 0.0594,
+      "n_users": 4000
+    },
+    "assoc": {
+      "HR@10": 0.248,
+      "NDCG@10": 0.1525,
+      "HR@20": 0.3397,
+      "NDCG@20": 0.1755,
+      "coverage@10": 0.0056,
+      "n_users": 4000
+    },
+    "als": {
+      "HR@10": 0.2028,
+      "NDCG@10": 0.1086,
+      "HR@20": 0.294,
+      "NDCG@20": 0.1315,
+      "coverage@10": 0.178,
+      "n_users": 4000
+    },
+    "content": {
+      "HR@10": 0.0843,
+      "NDCG@10": 0.0431,
+      "HR@20": 0.1343,
+      "NDCG@20": 0.0556,
+      "coverage@10": 0.1921,
+      "n_users": 4000
+    },
+    "pop": {
+      "HR@10": 0.2175,
+      "NDCG@10": 0.138,
+      "HR@20": 0.3,
+      "NDCG@20": 0.1588,
+      "coverage@10": 0.0017,
+      "n_users": 4000
+    },
+    "assoc_max": {
+      "HR@10": 0.2742,
+      "NDCG@10": 0.1714,
+      "HR@20": 0.363,
+      "NDCG@20": 0.1938,
+      "coverage@10": 0.0217,
+      "n_users": 4000
+    }
+  },
+  "assoc_max_best": {
+    "HR@10": 0.274,
+    "NDCG@10": 0.1702,
+    "HR@20": 0.3598,
+    "NDCG@20": 0.1918,
+    "coverage@10": 0.0367,
+    "n_users": 4000
+  },
+  "grids": {
+    "ease_lambda": {
+      "200.0": {
+        "HR@10": 0.324,
+        "NDCG@10": 0.2048,
+        "HR@20": 0.4412,
+        "NDCG@20": 0.2343,
+        "coverage@10": 0.1057,
+        "n_users": 4000
+      },
+      "500.0": {
+        "HR@10": 0.3332,
+        "NDCG@10": 0.2068,
+        "HR@20": 0.4412,
+        "NDCG@20": 0.2341,
+        "coverage@10": 0.0815,
+        "n_users": 4000
+      },
+      "1500.0": {
+        "HR@10": 0.3332,
+        "NDCG@10": 0.205,
+        "HR@20": 0.4355,
+        "NDCG@20": 0.2308,
+        "coverage@10": 0.063,
+        "n_users": 4000
+      }
+    },
+    "knn_shrink": {
+      "10.0": {
+        "HR@10": 0.281,
+        "NDCG@10": 0.1728,
+        "HR@20": 0.3767,
+        "NDCG@20": 0.1968,
+        "coverage@10": 0.0702,
+        "n_users": 4000
+      },
+      "50.0": {
+        "HR@10": 0.2807,
+        "NDCG@10": 0.1725,
+        "HR@20": 0.3718,
+        "NDCG@20": 0.1955,
+        "coverage@10": 0.0594,
+        "n_users": 4000
+      },
+      "200.0": {
+        "HR@10": 0.2795,
+        "NDCG@10": 0.1703,
+        "HR@20": 0.3698,
+        "NDCG@20": 0.1929,
+        "coverage@10": 0.0447,
+        "n_users": 4000
+      }
+    },
+    "assoc_m": {
+      "10.0": {
+        "HR@10": 0.2482,
+        "NDCG@10": 0.1528,
+        "HR@20": 0.3392,
+        "NDCG@20": 0.1757,
+        "coverage@10": 0.0068,
+        "n_users": 4000
+      },
+      "50.0": {
+        "HR@10": 0.248,
+        "NDCG@10": 0.1525,
+        "HR@20": 0.3397,
+        "NDCG@20": 0.1755,
+        "coverage@10": 0.0056,
+        "n_users": 4000
+      },
+      "200.0": {
+        "HR@10": 0.2475,
+        "NDCG@10": 0.1521,
+        "HR@20": 0.338,
+        "NDCG@20": 0.1747,
+        "coverage@10": 0.005,
+        "n_users": 4000
+      }
+    },
+    "als_alpha": {
+      "10.0": {
+        "HR@10": 0.2028,
+        "NDCG@10": 0.1086,
+        "HR@20": 0.294,
+        "NDCG@20": 0.1315,
+        "coverage@10": 0.178,
+        "n_users": 4000
+      },
+      "40.0": {
+        "HR@10": 0.175,
+        "NDCG@10": 0.0903,
+        "HR@20": 0.265,
+        "NDCG@20": 0.1129,
+        "coverage@10": 0.2065,
+        "n_users": 4000
+      }
+    }
+  },
+  "best_grid": {
+    "ease_lambda": 500.0,
+    "knn_shrink": 10.0,
+    "assoc_m": 10.0,
+    "als_alpha": 10.0
+  },
+  "validation_blend": {
+    "weights": {
+      "ease": 0.6119178232520427,
+      "als": 0.1022312614706053,
+      "knn": 0.1070433530546307,
+      "assoc": 0.03171281023423376,
+      "content": 0.002074672204923526,
+      "pop": 0.1450200797835641
+    },
+    "gamma": 0.0,
+    "metrics": {
+      "HR@10": 0.3008,
+      "NDCG@10": 0.1817,
+      "HR@20": 0.3992,
+      "NDCG@20": 0.2067,
+      "coverage@10": 0.0398,
+      "n_users": 4000
+    }
+  },
+  "final_catalog_size": 5868,
+  "test": {
+    "popularity": {
+      "HR@10": 0.2449,
+      "NDCG@10": 0.1537,
+      "HR@20": 0.3247,
+      "NDCG@20": 0.1737,
+      "coverage@10": 0.0112,
+      "n_users": 60902
+    },
+    "hybrid_v2": {
+      "HR@10": 0.3204,
+      "NDCG@10": 0.1948,
+      "HR@20": 0.4261,
+      "NDCG@20": 0.2214,
+      "coverage@10": 0.1007,
+      "n_users": 60902
+    },
+    "ease_only": {
+      "HR@10": 0.3538,
+      "NDCG@10": 0.2212,
+      "HR@20": 0.457,
+      "NDCG@20": 0.2472,
+      "coverage@10": 0.1887,
+      "n_users": 60902
+    },
+    "als_only": {
+      "HR@10": 0.2233,
+      "NDCG@10": 0.1243,
+      "HR@20": 0.3114,
+      "NDCG@20": 0.1465,
+      "coverage@10": 0.2766,
+      "n_users": 60902
+    },
+    "assoc_only": {
+      "HR@10": 0.2715,
+      "NDCG@10": 0.1687,
+      "HR@20": 0.3571,
+      "NDCG@20": 0.1903,
+      "coverage@10": 0.024,
+      "n_users": 60902
+    }
+  },
+  "v1_reference_test": {
+    "source": "preTrainedData/model/results.json (old notebook run)",
+    "hybrid HR@10": 0.3233,
+    "hybrid NDCG@10": 0.2076,
+    "popularity HR@10": 0.2543,
+    "note": "v1 eligible-user set may differ slightly; compare with care"
+  },
+  "demos": {
+    "witcher_rpg": {
+      "error": "none of the input games was found: ['The Witcher 3: Wild Hunt']"
+    },
+    "cs_dota": [
+      {
+        "rank": 1,
+        "item_id": "240",
+        "app_name": "Counter-Strike: Source",
+        "score": 0.9996,
+        "components": {
+          "ease": 1.0,
+          "knn": 1.0,
+          "assoc": 0.999,
+          "als": 1.0,
+          "content": 0.999,
+          "pop": 0.998
+        },
+        "source": "catalog",
+        "why": "players of Counter-Strike also play it"
+      },
+      {
+        "rank": 2,
+        "item_id": "70",
+        "app_name": "Half-Life",
+        "score": 0.9966,
+        "components": {
+          "ease": 0.999,
+          "knn": 0.999,
+          "assoc": 0.997,
+          "als": 0.999,
+          "content": 0.999,
+          "pop": 0.981
+        },
+        "source": "catalog",
+        "why": "players of Counter-Strike also play it"
+      },
+      {
+        "rank": 3,
+        "item_id": "730",
+        "app_name": "Counter-Strike: Global Offensive",
+        "score": 0.9963,
+        "components": {
+          "ease": 1.0,
+          "knn": 0.969,
+          "assoc": 1.0,
+          "als": 0.998,
+          "content": 0.997,
+          "pop": 1.0
+        },
+        "source": "catalog",
+        "why": "players of Counter-Strike also play it"
+      },
+      {
+        "rank": 4,
+        "item_id": "500",
+        "app_name": "Left 4 Dead",
+        "score": 0.9962,
+        "components": {
+          "ease": 0.999,
+          "knn": 0.999,
+          "assoc": 0.995,
+          "als": 0.995,
+          "content": 0.998,
+          "pop": 0.982
+        },
+        "source": "catalog",
+        "why": "players of Counter-Strike also play it"
+      },
+      {
+        "rank": 5,
+        "item_id": "300",
+        "app_name": "Day of Defeat: Source",
+        "score": 0.9949,
+        "components": {
+          "ease": 0.999,
+          "knn": 0.999,
+          "assoc": 0.994,
+          "als": 0.999,
+          "content": 0.998,
+          "pop": 0.972
+        },
+        "source": "catalog",
+        "why": "players of Counter-Strike also play it"
+      }
+    ],
+    "indie": [
+      {
+        "rank": 1,
+        "item_id": "105600",
+        "app_name": "Terraria",
+        "score": 0.9983,
+        "components": {
+          "ease": 0.999,
+          "knn": 1.0,
+          "assoc": 1.0,
+          "als": 0.989,
+          "content": 0.949,
+          "pop": 0.999
+        },
+        "source": "catalog",
+        "why": "similar players also played it"
+      },
+      {
+        "rank": 2,
+        "item_id": "250900",
+        "app_name": "The Binding of Isaac: Rebirth",
+        "score": 0.9976,
+        "components": {
+          "ease": 1.0,
+          "knn": 1.0,
+          "assoc": 0.997,
+          "als": 1.0,
+          "content": 0.968,
+          "pop": 0.985
+        },
+        "source": "catalog",
+        "why": "similar players also played it"
+      },
+      {
+        "rank": 3,
+        "item_id": "221910",
+        "app_name": "The Stanley Parable",
+        "score": 0.9976,
+        "components": {
+          "ease": 1.0,
+          "knn": 0.999,
+          "assoc": 0.996,
+          "als": 0.998,
+          "content": 0.986,
+          "pop": 0.987
+        },
+        "source": "catalog",
+        "why": "similar players also played it"
+      },
+      {
+        "rank": 4,
+        "item_id": "211820",
+        "app_name": "Starbound",
+        "score": 0.9964,
+        "components": {
+          "ease": 0.997,
+          "knn": 0.999,
+          "assoc": 0.997,
+          "als": 0.997,
+          "content": 0.808,
+          "pop": 0.994
+        },
+        "source": "catalog",
+        "why": "similar players also played it"
+      },
+      {
+        "rank": 5,
+        "item_id": "239030",
+        "app_name": "Papers, Please",
+        "score": 0.9963,
+        "components": {
+          "ease": 0.999,
+          "knn": 0.999,
+          "assoc": 0.993,
+          "als": 0.999,
+          "content": 0.997,
+          "pop": 0.981
+        },
+        "source": "catalog",
+        "why": "similar players also played it"
+      }
+    ]
+  },
+  "runtime_sec": 1717.3,
+  "revision": {
+    "note": "blend re-tuned on validation with hill-climbing; test re-run once after selection",
+    "validation_singles": {
+      "ease": {
+        "HR@10": 0.3332,
+        "NDCG@10": 0.2068,
+        "HR@20": 0.4412,
+        "NDCG@20": 0.2341,
+        "coverage@10": 0.0815,
+        "n_users": 4000
+      },
+      "knn": {
+        "HR@10": 0.2807,
+        "NDCG@10": 0.1725,
+        "HR@20": 0.3718,
+        "NDCG@20": 0.1955,
+        "coverage@10": 0.0594,
+        "n_users": 4000
+      },
+      "assoc": {
+        "HR@10": 0.248,
+        "NDCG@10": 0.1525,
+        "HR@20": 0.3397,
+        "NDCG@20": 0.1755,
+        "coverage@10": 0.0056,
+        "n_users": 4000
+      },
+      "als": {
+        "HR@10": 0.2028,
+        "NDCG@10": 0.1086,
+        "HR@20": 0.294,
+        "NDCG@20": 0.1315,
+        "coverage@10": 0.178,
+        "n_users": 4000
+      },
+      "content": {
+        "HR@10": 0.0843,
+        "NDCG@10": 0.0431,
+        "HR@20": 0.1343,
+        "NDCG@20": 0.0556,
+        "coverage@10": 0.1921,
+        "n_users": 4000
+      },
+      "pop": {
+        "HR@10": 0.2175,
+        "NDCG@10": 0.138,
+        "HR@20": 0.3,
+        "NDCG@20": 0.1588,
+        "coverage@10": 0.0017,
+        "n_users": 4000
+      },
+      "assoc_max": {
+        "HR@10": 0.2742,
+        "NDCG@10": 0.1714,
+        "HR@20": 0.363,
+        "NDCG@20": 0.1938,
+        "coverage@10": 0.0217,
+        "n_users": 4000
+      }
+    },
+    "als_grid": {
+      "f128_r0.1_a10_cg": {
+        "HR@10": 0.2028,
+        "NDCG@10": 0.1086,
+        "HR@20": 0.294,
+        "NDCG@20": 0.1315,
+        "coverage@10": 0.178,
+        "n_users": 4000
+      },
+      "f64_r0.05_a10_cg": {
+        "HR@10": 0.2372,
+        "NDCG@10": 0.1282,
+        "HR@20": 0.3455,
+        "NDCG@20": 0.1553,
+        "coverage@10": 0.1592,
+        "n_users": 4000
+      },
+      "f128_r0.05_a10_cg": {
+        "HR@10": 0.1925,
+        "NDCG@10": 0.1042,
+        "HR@20": 0.2843,
+        "NDCG@20": 0.1273,
+        "coverage@10": 0.178,
+        "n_users": 4000
+      },
+      "f128_r0.01_a10_cg": {
+        "HR@10": 0.184,
+        "NDCG@10": 0.0993,
+        "HR@20": 0.2695,
+        "NDCG@20": 0.1209,
+        "coverage@10": 0.1773,
+        "n_users": 4000
+      },
+      "f256_r0.1_a10_cg": {
+        "HR@10": 0.1385,
+        "NDCG@10": 0.0739,
+        "HR@20": 0.204,
+        "NDCG@20": 0.0904,
+        "coverage@10": 0.2183,
+        "n_users": 4000
+      },
+      "f128_r0.1_a2_cg": {
+        "HR@10": 0.16,
+        "NDCG@10": 0.0876,
+        "HR@20": 0.2362,
+        "NDCG@20": 0.1069,
+        "coverage@10": 0.1344,
+        "n_users": 4000
+      },
+      "f64_r0.05_a10_exact": {
+        "HR@10": 0.2295,
+        "NDCG@10": 0.1229,
+        "HR@20": 0.3362,
+        "NDCG@20": 0.1498,
+        "coverage@10": 0.158,
+        "n_users": 4000
+      }
+    },
+    "best_als": {
+      "label": "f64_r0.05_a10_cg",
+      "factors": 64,
+      "regularization": 0.05,
+      "alpha": 10.0,
+      "extra": {}
+    },
+    "ease_on_signal_single": {
+      "HR@10": 0.2492,
+      "NDCG@10": 0.1588,
+      "HR@20": 0.3175,
+      "NDCG@20": 0.176,
+      "coverage@10": 0.2292,
+      "n_users": 4000
+    },
+    "validation_blend": {
+      "weights": {
+        "ease": 0.9,
+        "ease_sig": 0.0,
+        "als": 0.1,
+        "knn": 0.0,
+        "assoc": 0.0,
+        "assoc_max": 0.0,
+        "content": 0.0,
+        "pop": 0.0
+      },
+      "gamma": 0.0,
+      "metrics": {
+        "HR@10": 0.33625,
+        "NDCG@10": 0.206969
+      },
+      "best_single_hr10": 0.3332
+    },
+    "shipped_config": {
+      "blend_weights": {
+        "ease": 0.9,
+        "als": 0.1,
+        "knn": 0.0,
+        "content": 0.0,
+        "pop": 0.0,
+        "assoc": 0.0
+      },
+      "gamma_quality": 0.0,
+      "assoc_mode": "sum",
+      "ease_on_signal": false,
+      "als": {
+        "label": "f64_r0.05_a10_cg",
+        "factors": 64,
+        "regularization": 0.05,
+        "alpha": 10.0,
+        "extra": {}
+      }
+    },
+    "test": {
+      "hybrid_v2_revised": {
+        "HR@10": 0.3508,
+        "NDCG@10": 0.2192,
+        "HR@20": 0.4544,
+        "NDCG@20": 0.2453,
+        "coverage@10": 0.1996,
+        "n_users": 60902
+      },
+      "ease_only": {
+        "HR@10": 0.3538,
+        "NDCG@10": 0.2212,
+        "HR@20": 0.457,
+        "NDCG@20": 0.2472,
+        "coverage@10": 0.1887,
+        "n_users": 60902
+      }
+    },
+    "demos": {
+      "cs_dota": [
+        {
+          "rank": 1,
+          "item_id": "80",
+          "app_name": "Counter-Strike: Condition Zero",
+          "score": 1.0,
+          "components": {
+            "ease": 1.0,
+            "knn": 1.0,
+            "assoc": 0.998,
+            "als": 1.0,
+            "content": 1.0,
+            "pop": 0.956
+          },
+          "source": "catalog",
+          "why": "players of Counter-Strike also play it"
+        },
+        {
+          "rank": 2,
+          "item_id": "30",
+          "app_name": "Day of Defeat",
+          "score": 0.9994,
+          "components": {
+            "ease": 0.999,
+            "knn": 1.0,
+            "assoc": 0.384,
+            "als": 1.0,
+            "content": 1.0,
+            "pop": 0.882
+          },
+          "source": "catalog",
+          "why": "players of Counter-Strike also play it"
+        },
+        {
+          "rank": 3,
+          "item_id": "500",
+          "app_name": "Left 4 Dead",
+          "score": 0.999,
+          "components": {
+            "ease": 0.999,
+            "knn": 0.999,
+            "assoc": 0.995,
+            "als": 0.998,
+            "content": 0.998,
+            "pop": 0.982
+          },
+          "source": "catalog",
+          "why": "players of Counter-Strike also play it"
+        },
+        {
+          "rank": 4,
+          "item_id": "300",
+          "app_name": "Day of Defeat: Source",
+          "score": 0.999,
+          "components": {
+            "ease": 0.999,
+            "knn": 0.999,
+            "assoc": 0.994,
+            "als": 0.999,
+            "content": 0.998,
+            "pop": 0.972
+          },
+          "source": "catalog",
+          "why": "players of Counter-Strike also play it"
+        },
+        {
+          "rank": 5,
+          "item_id": "70",
+          "app_name": "Half-Life",
+          "score": 0.999,
+          "components": {
+            "ease": 0.999,
+            "knn": 0.999,
+            "assoc": 0.997,
+            "als": 0.995,
+            "content": 0.999,
+            "pop": 0.981
+          },
+          "source": "catalog",
+          "why": "players of Counter-Strike also play it"
+        }
+      ],
+      "rpg": {
+        "error": "none of the input games was found: ['The Witcher 3: Wild Hunt']"
+      }
+    },
+    "runtime_sec": 794.7
+  }
+}

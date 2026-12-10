@@ -1,0 +1,7 @@
+# Tested in the `cuda` conda env (Python 3.14, scikit-learn 1.9.1,
+# scipy 1.18.1, pandas 3.1.2, numpy 2.5.5). No deep-learning frameworks.
+numpy>=1.26
+pandas>=2.0
+scipy>=1.14
+scikit-learn>=1.5
+implicit>=0.7

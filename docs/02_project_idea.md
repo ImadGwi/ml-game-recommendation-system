@@ -1,5 +1,11 @@
 # Project Idea: Unsupervised Game Recommender
 
+> **Historical (v1).** The implemented v2 design — EASE + implicit ALS +
+> item-kNN + association + content with percentile-rank fusion, validation
+> tuning, and the fused 2025 catalog — is documented in
+> [`MODEL.md`](MODEL.md) and [`DATA.md`](DATA.md). The original preprocessing
+> notebooks remain the data-preparation stage.
+
 ## Goal
 
 Recommend games to a user based on their **previous experience**: which games they own, how long they played, and whether they recommended them. No labels like "correct recommendation" exist, so the model is **unsupervised** (it learns structure from the data itself).

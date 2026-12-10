@@ -1,0 +1,16 @@
+# Optional: recreate the environment from scratch.
+#   conda env create -f environment.yml && conda activate cuda
+name: cuda
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python>=3.11
+  - pip
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - implicit
+  - pip:
+      - -r requirements.txt
