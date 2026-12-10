@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam Game Recommender — test the model</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1>Steam Game Recommender</h1>
+    <p class="tagline">Pick games you played — the trained model (EASE + ALS, running
+      entirely in this page) ranks what to play next.</p>
+    <p class="badge">Test accuracy: held-out game in top 10 for <strong>35.1%</strong> of users
+      (HR@10) · top 20: <strong>45.4%</strong> · see “How accurate is it?” below</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="error-banner" class="error-banner" hidden></div>
+
+  <section class="panel" aria-labelledby="picker-heading">
+    <h2 id="picker-heading">1 · Games you played</h2>
+    <div class="search-box">
+      <input id="game-search" type="text" autocomplete="off"
+             placeholder="Search 5,868 games… e.g. Portal, Skyrim, Undertale">
+      <div id="suggestions" class="suggestions" hidden></div>
+    </div>
+    <div class="presets">
+      <span>Try:</span>
+      <button type="button" class="preset" data-preset="Counter-Strike|Half-Life 2">Valve classics</button>
+      <button type="button" class="preset" data-preset="Portal 2|Portal">Portal puzzles</button>
+      <button type="button" class="preset" data-preset="Undertale|Stardew Valley">Cozy indies</button>
+      <button type="button" class="preset" data-preset="Terraria|Stardew Valley">Sandbox &amp; life-sims</button>
+    </div>
+    <div id="chips" class="chips"></div>
+    <p class="hint">Hours are optional — leave blank for “played a lot”. They only
+      weight the ALS fold-in; EASE uses presence.</p>
+
+    <h2>2 · Get recommendations</h2>
+    <div class="controls">
+      <label>Show
+        <select id="topk">
+          <option value="5" selected>Top 5</option>
+          <option value="10">Top 10</option>
+          <option value="20">Top 20</option>
+        </select>
+      </label>
+      <button id="recommend-btn" type="button" class="primary">Recommend games</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+    <div id="results" class="results"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="accuracy-heading">
+    <h2 id="accuracy-heading">How accurate is it?</h2>
+    <p>This is a recommender, so there is no single “accuracy %”. The honest
+      metric is <strong>leave-one-out ranking</strong>: for each of 60,902 users, one game they
+      actually played was hidden, the model ranked all 5,868 catalog games it had
+      not seen them play, and we check where the hidden game landed.</p>
+    <table class="metrics">
+      <thead>
+        <tr><th>Model</th><th>HR@10</th><th>NDCG@10</th><th>HR@20</th><th>Coverage@10</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Random guess</td><td>0.17%</td><td>—</td><td>0.34%</td><td>—</td></tr>
+        <tr><td>Most popular games</td><td>24.5%</td><td>0.154</td><td>32.5%</td><td>1.1%</td></tr>
+        <tr><td>Old v1 hybrid (notebooks)</td><td>32.3%</td><td>0.208</td><td>41.6%</td><td>3.2%</td></tr>
+        <tr class="highlight"><td><strong>This model (v2 blend, in this page)</strong></td><td><strong>35.1%</strong></td><td><strong>0.219</strong></td><td><strong>45.4%</strong></td><td><strong>20.0%</strong></td></tr>
+        <tr><td>EASE only (reference)</td><td>35.4%</td><td>0.221</td><td>45.7%</td><td>18.9%</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>HR@10 = 35.1%</strong> means: for 35.1% of users, a game they truly played
+        (but was hidden from the model) appears in the model’s top 10.</li>
+      <li><strong>NDCG@10</strong> also rewards ranking it higher inside the top 10 (0.219 here).</li>
+      <li><strong>Coverage</strong> = share of the catalog the model ever recommends (20% — it is
+        not just showing everyone the same popular games).</li>
+      <li>Weights were tuned on a separate validation split; the test set was touched once.
+        Blend vs EASE-only is within noise — see <code>docs/MODEL.md</code> in the repo.</li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="how-heading">
+    <h2 id="how-heading">How this page works</h2>
+    <ol>
+      <li>Your selected games → <strong>EASE</strong> sparse scoring (games played together before
+        get high scores) and an <strong>ALS</strong> user vector folded in from your list.</li>
+      <li>Each score is converted to a percentile rank over all 5,868 games, then blended
+        <strong>90% EASE + 10% ALS</strong> — the exact weights tuned on validation.</li>
+      <li>Everything runs locally in your browser from <code>model-data.js</code> (exported
+        from the trained model). No server, no tracking, works offline.</li>
+    </ol>
+    <p class="hint">Regenerate the page data after retraining:
+      <code>python scripts/train.py</code> then <code>python scripts/export_web_model.py</code>.
+      To serve properly instead of <code>file://</code>: <code>python -m http.server 8000 -d web</code>.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Unsupervised ML (no deep learning): EASE^R + implicit ALS + item-kNN + association + TF-IDF content,
+      trained on McAuley Steam libraries; catalog enriched with Steam Dataset 2025.
+      Full details: <code>README.md</code>, <code>docs/MODEL.md</code>, <code>docs/DATA.md</code>.</p>
+  </div>
+</footer>
+
+<script src="model-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -56,6 +56,12 @@ rec.similar_games("Portal 2", top_k=5)
 rec.recommend_for_user("some_user_id", top_k=10)
 ```
 
+**No-install web demo:** open `web/index.html` in a browser (or serve it with
+`python -m http.server 8000 -d web`). Pure HTML/CSS/JS — it runs the shipped
+EASE+ALS blend in-browser from `web/model-data.js` (regenerate with
+`python scripts/export_web_model.py` after retraining). The page also shows
+the accuracy table (HR@10 35.1% on the held-out test).
+
 Each result is a dict with `rank`, `item_id`, `app_name`, fused `score`,
 per-component percentile `components`, a `source`
 (`catalog` vs `modern2025-content`) and a human-readable `why`.
@@ -92,6 +98,8 @@ scripts/
   tune_blend.py          revision pass: ALS grid + hill-climbing blend (validation-only selection)
   train.py               fit on full train split with defaults or a config JSON
   recommend.py           CLI demo (play-lists, Name:Hours, --similar, --include-new)
+  export_web_model.py    export artifacts/model_v2 -> web/model-data.js (browser demo data)
+web/                     static HTML/CSS/JS page that runs the model in-browser (no server)
 tests/             synthetic unit tests (no dataset needed)
 docs/
   DATA.md                  sources, licenses, merge keys, why 2025 reviews are not CF rows
